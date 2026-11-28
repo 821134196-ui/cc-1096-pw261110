@@ -1,0 +1,226 @@
+{
+  "scenarios": {
+    "mixed": {
+      "records": 5000,
+      "one_pass_data_bytes": 200000,
+      "approaches": {
+        "position_key": {
+          "phases": {
+            "position_key/spill": {
+              "write_bytes": 200000,
+              "read_bytes": 0,
+              "write_records": 5000,
+              "read_records": 0,
+              "opens": 79
+            },
+            "position_key/scan/read": {
+              "write_bytes": 0,
+              "read_bytes": 400000,
+              "write_records": 0,
+              "read_records": 10000,
+              "opens": 158
+            },
+            "page_reread/position_key/page_1": {
+              "write_bytes": 0,
+              "read_bytes": 5680,
+              "write_records": 0,
+              "read_records": 142,
+              "opens": 79
+            },
+            "page_reread/position_key/page_7": {
+              "write_bytes": 0,
+              "read_bytes": 21040,
+              "write_records": 0,
+              "read_records": 526,
+              "opens": 79
+            },
+            "page_reread/position_key/page_79": {
+              "write_bytes": 0,
+              "read_bytes": 200000,
+              "write_records": 0,
+              "read_records": 5000,
+              "opens": 79
+            }
+          },
+          "totals": {
+            "write_bytes": 200000,
+            "read_bytes": 626720,
+            "write_records": 5000,
+            "read_records": 15668,
+            "opens": 474
+          },
+          "write_multiples_of_data": 1.0,
+          "read_multiples_of_data": 3.134,
+          "reread_pages_verified": [
+            1,
+            7,
+            79
+          ]
+        },
+        "repair": {
+          "phases": {
+            "repair/phase1_spill": {
+              "write_bytes": 200000,
+              "read_bytes": 0,
+              "write_records": 5000,
+              "read_records": 0,
+              "opens": 79
+            },
+            "repair/final_write": {
+              "write_bytes": 200000,
+              "read_bytes": 0,
+              "write_records": 5000,
+              "read_records": 0,
+              "opens": 1
+            },
+            "repair/phase1_sort/read": {
+              "write_bytes": 0,
+              "read_bytes": 200000,
+              "write_records": 0,
+              "read_records": 5000,
+              "opens": 79
+            },
+            "repair/scan/read": {
+              "write_bytes": 0,
+              "read_bytes": 400000,
+              "write_records": 0,
+              "read_records": 10000,
+              "opens": 2
+            },
+            "page_reread/repair/page_1": {
+              "write_bytes": 0,
+              "read_bytes": 2560,
+              "write_records": 0,
+              "read_records": 64,
+              "opens": 1
+            },
+            "page_reread/repair/page_7": {
+              "write_bytes": 0,
+              "read_bytes": 17920,
+              "write_records": 0,
+              "read_records": 448,
+              "opens": 1
+            },
+            "page_reread/repair/page_79": {
+              "write_bytes": 0,
+              "read_bytes": 200000,
+              "write_records": 0,
+              "read_records": 5000,
+              "opens": 1
+            }
+          },
+          "totals": {
+            "write_bytes": 400000,
+            "read_bytes": 820480,
+            "write_records": 10000,
+            "read_records": 20512,
+            "opens": 164
+          },
+          "write_multiples_of_data": 2.0,
+          "read_multiples_of_data": 4.102,
+          "reread_pages_verified": [
+            1,
+            7,
+            79
+          ]
+        }
+      }
+    },
+    "giant_tie": {
+      "records": 3000,
+      "one_pass_data_bytes": 120000,
+      "approaches": {
+        "position_key": {
+          "phases": {
+            "position_key/spill": {
+              "write_bytes": 120000,
+              "read_bytes": 0,
+              "write_records": 3000,
+              "read_records": 0,
+              "opens": 47
+            },
+            "position_key/scan/read": {
+              "write_bytes": 0,
+              "read_bytes": 120000,
+              "write_records": 0,
+              "read_records": 3000,
+              "opens": 47
+            }
+          },
+          "totals": {
+            "write_bytes": 120000,
+            "read_bytes": 120000,
+            "write_records": 3000,
+            "read_records": 3000,
+            "opens": 94
+          },
+          "write_multiples_of_data": 1.0,
+          "read_multiples_of_data": 1.0,
+          "reread_pages_verified": []
+        },
+        "repair": {
+          "phases": {
+            "repair/phase1_spill": {
+              "write_bytes": 120000,
+              "read_bytes": 0,
+              "write_records": 3000,
+              "read_records": 0,
+              "opens": 47
+            },
+            "repair/final_write": {
+              "write_bytes": 120000,
+              "read_bytes": 0,
+              "write_records": 3000,
+              "read_records": 0,
+              "opens": 1
+            },
+            "repair/phase1_sort/read": {
+              "write_bytes": 0,
+              "read_bytes": 120000,
+              "write_records": 0,
+              "read_records": 3000,
+              "opens": 47
+            },
+            "repair/tie_sort/write": {
+              "write_bytes": 117760,
+              "read_bytes": 0,
+              "write_records": 2944,
+              "read_records": 0,
+              "opens": 46
+            },
+            "repair/tie_sort/read": {
+              "write_bytes": 0,
+              "read_bytes": 117760,
+              "write_records": 0,
+              "read_records": 2944,
+              "opens": 46
+            },
+            "repair/scan/read": {
+              "write_bytes": 0,
+              "read_bytes": 120000,
+              "write_records": 0,
+              "read_records": 3000,
+              "opens": 1
+            }
+          },
+          "totals": {
+            "write_bytes": 357760,
+            "read_bytes": 357760,
+            "write_records": 8944,
+            "read_records": 8944,
+            "opens": 188
+          },
+          "write_multiples_of_data": 2.981,
+          "read_multiples_of_data": 2.981,
+          "reread_pages_verified": []
+        }
+      }
+    }
+  },
+  "config": {
+    "memory_limit_records": 64,
+    "page_size": 64,
+    "payload_bytes": 12,
+    "seed": 20261129
+  }
+}
